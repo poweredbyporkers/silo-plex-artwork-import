@@ -1,0 +1,153 @@
+{
+  "plugin_id": "amelia.plexartworkimport",
+  "version": "0.3.0",
+  "checksum": "__CHECKSUM__",
+  "silo_api_version": "v1",
+  "stay_running": true,
+  "capabilities": [
+    {
+      "type": "http_routes.v1",
+      "id": "plexartworkimport",
+      "display_name": "Amelia Plex Artwork Import",
+      "description": "Copies Plex posters, backdrops and logos into Silo, or makes Silo re-read artwork files beside the media."
+    },
+    {
+      "type": "scheduled_task.v1",
+      "id": "artwork_hourly",
+      "display_name": "Plex artwork: hourly check",
+      "description": "Uploads Plex artwork that is new or changed since the last run.",
+      "scheduled_task": {
+        "default_trigger": {
+          "type": "interval",
+          "interval_ms": 3600000
+        }
+      }
+    },
+    {
+      "type": "scheduled_task.v1",
+      "id": "artwork_startup",
+      "display_name": "Plex artwork: on Silo start",
+      "description": "Catches up after Silo starts and starts listening to Plex.",
+      "scheduled_task": {
+        "default_trigger": {
+          "type": "startup"
+        }
+      }
+    },
+    {
+      "type": "event_consumer.v1",
+      "id": "artwork_scans",
+      "display_name": "Plex artwork: after scans",
+      "description": "Uploads Plex artwork for a library after Silo scans it.",
+      "subscriptions": [
+        "scan.completed"
+      ]
+    }
+  ],
+  "http_routes": [
+    {
+      "id": "ui",
+      "method": "GET",
+      "path": "/ui",
+      "access": "admin",
+      "navigable": true,
+      "navigation_label": "Amelia Plex Artwork Import",
+      "navigation_kind": "admin",
+      "static_asset": false
+    },
+    {
+      "id": "app-js",
+      "method": "GET",
+      "path": "/app.js",
+      "access": "admin",
+      "navigable": false,
+      "navigation_label": "",
+      "navigation_kind": "admin",
+      "static_asset": false
+    },
+    {
+      "id": "kit-js",
+      "method": "GET",
+      "path": "/kit.js",
+      "access": "admin",
+      "navigable": false,
+      "navigation_label": "",
+      "navigation_kind": "admin",
+      "static_asset": false
+    },
+    {
+      "id": "app-css",
+      "method": "GET",
+      "path": "/app.css",
+      "access": "admin",
+      "navigable": false,
+      "navigation_label": "",
+      "navigation_kind": "admin",
+      "static_asset": false
+    },
+    {
+      "id": "state",
+      "method": "GET",
+      "path": "/api/state",
+      "access": "admin",
+      "navigable": false,
+      "navigation_label": "",
+      "navigation_kind": "admin",
+      "static_asset": false
+    },
+    {
+      "id": "settings-get",
+      "method": "GET",
+      "path": "/api/settings",
+      "access": "admin",
+      "navigable": false,
+      "navigation_label": "",
+      "navigation_kind": "admin",
+      "static_asset": false
+    },
+    {
+      "id": "settings-save",
+      "method": "POST",
+      "path": "/api/settings",
+      "access": "admin",
+      "navigable": false,
+      "navigation_label": "",
+      "navigation_kind": "admin",
+      "static_asset": false
+    },
+    {
+      "id": "start",
+      "method": "POST",
+      "path": "/api/start",
+      "access": "admin",
+      "navigable": false,
+      "navigation_label": "",
+      "navigation_kind": "admin",
+      "static_asset": false
+    },
+    {
+      "id": "job",
+      "method": "GET",
+      "path": "/api/job",
+      "access": "admin",
+      "navigable": false,
+      "navigation_label": "",
+      "navigation_kind": "admin",
+      "static_asset": false
+    },
+    {
+      "id": "cancel",
+      "method": "POST",
+      "path": "/api/cancel",
+      "access": "admin",
+      "navigable": false,
+      "navigation_label": "",
+      "navigation_kind": "admin",
+      "static_asset": false
+    }
+  ],
+  "presentation": {
+    "display_name": "Amelia Plex Artwork Import",
+    "summary": "Bring Plex artwork into Silo."
+  }
+}

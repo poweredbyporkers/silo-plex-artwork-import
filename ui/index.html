@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amelia Plex Artwork Import</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+<header>
+<h1>Amelia Plex Artwork Import</h1>
+<p class="muted">Brings each movie's and show's Plex poster, backdrop and logo into Silo. Nothing is written until you press Apply.</p>
+<div id="status" class="statusbar"><span class="dot"></span><span>Loading status...</span></div>
+</header>
+
+<section class="card">
+<h2>1. Connect</h2>
+<div class="grid">
+<label class="field">Silo address<input type="text" id="silo_url" placeholder="http://silo-host:8090"></label>
+<label class="field">Silo admin API key<input type="password" id="silo_admin_key" autocomplete="off"></label>
+<label class="field">Plex address<input type="text" id="plex_url" placeholder="http://plex-host:32400"></label>
+<label class="field">Plex owner token<input type="password" id="plex_token" autocomplete="off"></label>
+</div>
+<div class="actions"><button id="connect" class="primary">Save</button><span id="connect-status" class="muted"></span></div>
+</section>
+
+<section class="card">
+<h2>2. Where the artwork goes</h2>
+<label class="check"><input type="radio" name="mode" value="internal"> Internal: upload from Plex straight into Silo's own storage. Nothing is written beside your media.</label>
+<label class="check"><input type="radio" name="mode" value="external"> External: your Plex artwork exporter writes the files beside your media; Silo re-reads every library to pick them up. Run the exporter first.</label>
+<label class="check"><input type="radio" name="mode" value="both"> Both</label>
+<details>
+<summary>Advanced</summary>
+<label class="field">Renamed libraries (one per line as Plex name=Silo name)<textarea id="library_names"></textarea></label>
+</details>
+</section>
+
+<section class="card">
+<h2>3. Automatic updates</h2>
+<label class="check"><input type="checkbox" id="auto"> Keep Silo's artwork up to date automatically</label>
+<p class="muted">Uploads changed art as soon as Plex reports it, after each Silo library scan, when Silo starts, and in an hourly check. Only for the Internal and Both choices. The schedule can be changed in Silo's scheduled tasks.</p>
+<div id="auto-status" class="muted"></div>
+</section>
+
+<section class="card">
+<h2>4. Run now</h2>
+<p class="muted">Internal uploads only images that are new or changed in Plex since the last run.</p>
+<div class="actions">
+<button data-apply="0">Plan</button>
+<button data-apply="1" class="primary">Apply</button>
+</div>
+</section>
+
+<section class="card" id="output-card" hidden>
+<div class="row">
+<h2 id="job-title">Output</h2>
+<span id="job-status" class="pill"></span>
+<button id="cancel" hidden>Cancel</button>
+</div>
+<div id="progress" hidden>
+<div class="phase" id="phase"></div>
+<div class="bar" id="bar"><div id="bar-fill"></div></div>
+<div class="muted" id="timing"></div>
+</div>
+<pre id="log"></pre>
+</section>
+<section class="card">
+<h2>Recent runs</h2>
+<p class="muted">Newest first, including automatic ones. Click a run to see its log.</p>
+<div id="recent" class="users"></div>
+</section>
+</main>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
