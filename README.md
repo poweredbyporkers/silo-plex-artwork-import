@@ -21,7 +21,9 @@ The page shows what is running, how far it has got, and the recent runs, includi
 
 ## Install
 
-1. Build for the Silo server, usually Linux on amd64:
+1. Download the binary for your Silo server from the [latest release](https://github.com/poweredbyporkers/silo-plex-artwork-import/releases/latest): `plugin-linux-amd64` for most servers, `plugin-linux-arm64` for ARM. `checksums.txt` lists each file's SHA-256, and `plugin.sigstore.json` is the signed build provenance.
+
+   Or build it yourself, for example for Linux on amd64:
 
    ```sh
    GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -o dist/silo-plex-artwork-import .
@@ -29,7 +31,7 @@ The page shows what is running, how far it has got, and the recent runs, includi
 
    Go 1.26 or newer is needed.
 
-2. In Silo, go to Admin, Integrations, Plugins, install from a file, and pick the built binary.
+2. In Silo, go to Admin, Integrations, Plugins, install from a file, and pick the binary. Silo marks it Unverified, because it is not in a Silo catalog yet.
 3. Open the plugin, then Amelia Plex Artwork Import from its menu. Enter the Silo address (filled in automatically when the plugin can reach it), a Silo admin API key, the Plex address and the Plex owner token, and press Save. Save checks that Silo and Plex both accept them.
 4. Choose where the artwork goes, press Plan to see what would change, then Apply.
 
@@ -38,3 +40,7 @@ The page and its settings are for Silo administrators only. Keys are kept in Sil
 ## Shared code
 
 The Plex and Silo clients, matching, upload step and plugin plumbing live in [silo-plugin-common](https://github.com/poweredbyporkers/silo-plugin-common).
+
+## Releasing
+
+Bump `version` in `manifest.json`, commit to `main`, then push a matching tag, for example `v0.3.2`. GitHub Actions runs Silo's shared plugin release workflow, which builds every platform, signs the binaries and publishes the release.

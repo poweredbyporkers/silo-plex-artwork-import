@@ -1,6 +1,6 @@
 {
   "plugin_id": "amelia.plexartworkimport",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "checksum": "__CHECKSUM__",
   "silo_api_version": "v1",
   "stay_running": true,
@@ -148,6 +148,15 @@
   ],
   "presentation": {
     "display_name": "Amelia Plex Artwork Import",
-    "summary": "Bring Plex artwork into Silo."
+    "summary": "Brings each movie's and show's Plex poster, backdrop and logo into Silo, and keeps them up to date.",
+    "description_markdown": "Copies Plex artwork into Silo so titles look the same on both.\n\n- **Internal**: fetches the art from Plex and uploads it into Silo's own storage. Later runs only send art that is new or changed.\n- **External**: makes Silo re-read every library to pick up `poster.jpg`, `backdrop.jpg` and `logo.png` that a separate exporter wrote beside the media.\n- **Both**: the re-read, then the upload.\n\nWith automatic updates on, changed art is uploaded as soon as Plex reports it, after each Silo library scan, when Silo starts, and in an hourly check.\n\nThe plugin talks to your Plex server and to Silo's own API, using a Silo admin API key and the Plex owner token you enter. Both are kept in Silo's encrypted plugin storage.",
+    "setup_markdown": "1. Open the plugin, then **Amelia Plex Artwork Import** from its menu.\n2. Enter the Silo address, a Silo admin API key, the Plex address and the Plex owner token, then press **Save**. Save checks that Silo and Plex accept them.\n3. Choose where the artwork goes, press **Plan** to see what would change, then **Apply**.",
+    "homepage_url": "https://github.com/poweredbyporkers/silo-plex-artwork-import",
+    "source_url": "https://github.com/poweredbyporkers/silo-plex-artwork-import",
+    "support_url": "https://github.com/poweredbyporkers/silo-plex-artwork-import/issues",
+    "changelog_url": "https://github.com/poweredbyporkers/silo-plex-artwork-import/releases",
+    "publisher_name": "poweredbyporkers",
+    "publisher_url": "https://github.com/poweredbyporkers",
+    "license_spdx": "MIT"
   }
 }
